@@ -1,26 +1,168 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ─── INDUSTRIAL AUTOMOTIVE DESIGN SYSTEM ──────────────────────────────────── */
+
+@theme {
+  /* ── Asphalt Backgrounds (warm, not cold) */
+  --color-asphalt:   #131210;   /* Near-black, warm engine-oil undertone    */
+  --color-charcoal:  #1A1816;   /* Main surface                             */
+  --color-surface:   #201E1B;   /* Card background                          */
+  --color-elevated:  #2A2724;   /* Raised elements, dropdowns               */
+  --color-border:    #383532;   /* 1px steel/asphalt borders                */
+
+  /* ── Accent: Safety Orange & Racing Amber */
+  --color-orange:      #FF6200;  /* Safety orange — CTAs, highlights         */
+  --color-orange-hot:  #FF8C30;  /* Hover state / lighter orange             */
+  --color-amber:       #F0B000;  /* Racing yellow-gold — stars, badges       */
+
+  /* ── Typography */
+  --color-paper:        #F2EDE0;  /* Warm off-white — main text (not pure white) */
+  --color-steel:        #9A948A;  /* Secondary / muted text                       */
+  --color-steel-light:  #C0BAB0;  /* Metallic highlights on borders               */
+
+  /* ── Fonts */
+  --font-display:    var(--font-oswald);
+  --font-body:       var(--font-inter);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* ─── RESET & BASE ──────────────────────────────────────────────────────────── */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #131210;
+  color: #F2EDE0;
+  font-family: var(--font-body), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
+
+/* ─── ASPHALT GRAIN TEXTURE ─────────────────────────────────────────────────── */
+/* Applied as a ::before on sections — subtle noise overlay for the gritty look */
+
+.asphalt-texture {
+  position: relative;
+}
+
+.asphalt-texture::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.028;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-size: 300px 300px;
+  mix-blend-mode: overlay;
+}
+
+/* ─── SMOKED GLASS (industrial glassmorphism) ───────────────────────────────── */
+
+.smoked-glass {
+  background: rgba(20, 18, 15, 0.78);
+  border: 1px solid rgba(160, 150, 130, 0.13);
+  backdrop-filter: blur(10px) saturate(0.9);
+  -webkit-backdrop-filter: blur(10px) saturate(0.9);
+}
+
+/* ─── WORKSHOP CARD (heavier, no blur) ──────────────────────────────────────── */
+
+.workshop-card {
+  background: #201E1B;
+  border: 1px solid #383532;
+}
+
+/* ─── STEEL DIVIDER ─────────────────────────────────────────────────────────── */
+
+.steel-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, #383532 20%, #383532 80%, transparent 100%);
+}
+
+.orange-divider {
+  height: 2px;
+  background: linear-gradient(90deg, transparent 0%, #FF6200 20%, #FF6200 80%, transparent 100%);
+}
+
+/* ─── MARQUEE ────────────────────────────────────────────────────────────────── */
+
+@keyframes marquee-left {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+@keyframes marquee-right {
+  from { transform: translateX(-50%); }
+  to   { transform: translateX(0); }
+}
+
+.animate-marquee-left  { animation: marquee-left  35s linear infinite; }
+.animate-marquee-right { animation: marquee-right 42s linear infinite; }
+
+.animate-marquee-left:hover,
+.animate-marquee-right:hover {
+  animation-play-state: paused;
+}
+
+/* ─── PULSE RING (for CTA "Bel Nu" button) ───────────────────────────────────── */
+
+@keyframes pulse-ring {
+  0%   { transform: scale(1);   opacity: 0.55; }
+  70%  { transform: scale(1.5); opacity: 0;    }
+  100% { transform: scale(1.5); opacity: 0;    }
+}
+
+.pulse-ring {
+  position: relative;
+}
+
+.pulse-ring::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: #FF6200;
+  animation: pulse-ring 2.2s ease-out infinite;
+  z-index: -1;
+}
+
+/* ─── ORANGE GLOW TEXT ───────────────────────────────────────────────────────── */
+
+.orange-glow {
+  text-shadow:
+    0 0 24px rgba(255, 98, 0, 0.7),
+    0 0 60px rgba(255, 98, 0, 0.3);
+}
+
+/* ─── SCAN LINE animation (for price grid — 3D Alignment visual) ──────────────── */
+
+@keyframes scan-down {
+  0%   { top: -4px;   opacity: 0;   }
+  5%   { opacity: 1;                }
+  90%  { opacity: 1;                }
+  100% { top: 100%;   opacity: 0;   }
+}
+
+.scan-line {
+  position: absolute;
+  left: -2px;
+  right: -2px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #FF6200 30%, #F0B000 50%, #FF6200 70%, transparent);
+  box-shadow: 0 0 12px 3px rgba(255, 98, 0, 0.6);
+  animation: scan-down 3s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* ─── UTILITY: hide scrollbar ────────────────────────────────────────────────── */
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
